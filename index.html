@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BFSI Cred Manager is a simulated credit and account management platform for learning, demonstrations and internal workflow practice.">
+  <title>BFSI Cred Manager | Financial Workflow Simulator</title>
+  <style>
+    :root {
+      --navy:#10233f; --blue:#2563eb; --cyan:#14b8a6; --ink:#17243a;
+      --muted:#64748b; --pale:#f3f7fc; --line:#e4eaf2; --white:#fff;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin:auto}
+    .notice{background:#fff7df;color:#795400;text-align:center;padding:9px 16px;font-size:13px;font-weight:700;border-bottom:1px solid #f3df9e}
+    header{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--navy);font-size:18px}
+    .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#0f9fba);display:grid;place-items:center;color:white;font-weight:900;font-size:20px}
+    nav{display:flex;align-items:center;gap:25px;font-size:14px;font-weight:650;color:#42516a}
+    nav a:hover{color:var(--blue)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:12px 18px;font-weight:750;font-size:14px}
+    .nav-cta,.btn-primary{background:var(--blue);color:white}
+    .menu{display:none;border:0;background:none;font-size:25px;color:var(--navy)}
+    .hero{background:radial-gradient(circle at 85% 20%,#d8f2ff 0,transparent 28%),linear-gradient(135deg,#f5f9ff,#edf4ff);padding:88px 0 82px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#1557bd;background:#e4efff;border:1px solid #cfe0ff;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    h1{font-size:clamp(39px,5vw,61px);line-height:1.08;letter-spacing:-.045em;color:var(--navy);margin:20px 0}
+    h1 span{color:var(--blue)}
+    .hero p{font-size:17px;color:#52627a;max-width:590px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .btn-outline{border:1px solid #cbd6e5;background:white;color:var(--navy)}
+    .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:#64748b;font-size:12px;font-weight:650}
+    .trust span:before{content:"✓";color:#0d9b83;font-weight:900;margin-right:7px}
+    .dashboard{background:white;border:1px solid #e1e9f3;border-radius:22px;padding:23px;box-shadow:0 25px 70px #193c681c;transform:rotate(1deg)}
+    .dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .dash-head strong{font-size:15px;color:var(--navy)}
+    .demo-tag{font-size:10px;font-weight:800;background:#fff1d6;color:#966000;padding:5px 8px;border-radius:20px}
+    .metric{background:var(--pale);padding:16px;border-radius:14px;margin-bottom:13px}
+    .metric small{color:var(--muted);font-size:11px}
+    .metric h2{margin:3px 0;color:var(--navy);font-size:27px}
+    .metric p{font-size:11px;margin:0;color:#718096}
+    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mini{padding:14px;border:1px solid var(--line);border-radius:13px}
+    .mini b{display:block;color:var(--navy);font-size:19px}
+    .mini small{color:var(--muted);font-size:11px}
+    .activity{margin-top:18px}
+    .activity h4{margin:0 0 12px;font-size:13px}
+    .activity-row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:11px;color:#59677d}
+    .activity-row b{color:#334155}
+    section{padding:82px 0}
+    .section-head{text-align:center;max-width:690px;margin:0 auto 42px}
+    .section-head h2{font-size:clamp(28px,4vw,39px);letter-spacing:-.03em;color:var(--navy);margin:10px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{border:1px solid var(--line);border-radius:17px;padding:25px;background:white;transition:.2s}
+    .card:hover{transform:translateY(-4px);box-shadow:0 15px 35px #193c6810}
+    .ico{width:44px;height:44px;border-radius:13px;background:#eaf1ff;color:var(--blue);display:grid;place-items:center;font-size:21px;margin-bottom:16px}
+    .card h3{margin:0 0 8px;color:var(--navy);font-size:17px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .about{background:var(--pale)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .about h2{font-size:36px;line-height:1.15;color:var(--navy);letter-spacing:-.03em}
+    .about p{color:var(--muted)}
+    .points{padding:0;list-style:none}
+    .points li{margin:12px 0;color:#43536a}
+    .points li:before{content:"✓";color:#0c9b82;font-weight:900;margin-right:10px}
+    .purpose-box{background:white;padding:28px;border:1px solid var(--line);border-radius:18px}
+    .purpose-box h3{margin-top:0;color:var(--navy)}
+    .purpose-box .warning{background:#fff7df;border-radius:12px;padding:13px;color:#795400;font-size:13px;font-weight:650}
+    .legal-wrap{max-width:900px;margin:auto}
+    .legal-card{border:1px solid var(--line);border-radius:16px;padding:25px;margin:16px 0;background:white}
+    .legal-card h3{margin:0 0 9px;color:var(--navy)}
+    .legal-card p,.legal-card li{font-size:14px;color:#5b687b}
+    .legal-card ul{padding-left:20px}
+    .contact{background:linear-gradient(135deg,#10233f,#173e70);color:white;text-align:center}
+    .contact h2{font-size:36px;margin:0 0 10px}
+    .contact p{color:#c6d4e7}
+    .contact .btn{margin-top:12px;background:white;color:var(--navy)}
+    footer{background:#0b192d;color:#c2ccda;padding:30px 0}
+    .footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center;flex-wrap:wrap}
+    footer small{font-size:12px}
+    .footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}
+    .footer-links a:hover{color:white}
+    .disclaimer{font-size:12px;color:#94a3b8;margin-top:15px;max-width:850px}
+    @media(max-width:800px){
+      .hero-grid,.about-grid{grid-template-columns:1fr}
+      .hero{padding:65px 0}
+      .dashboard{transform:none;max-width:520px}
+      .cards{grid-template-columns:1fr 1fr}
+      nav{display:none;position:absolute;top:76px;left:0;right:0;background:white;padding:20px 4%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      nav.open{display:flex}
+      .menu{display:block}
+      .nav-cta{display:none}
+    }
+    @media(max-width:540px){.cards{grid-template-columns:1fr}section{padding:62px 0}.hero p{font-size:15px}.trust{gap:12px}.contact h2{font-size:29px}}
+  </style>
+</head>
+<body>
+  <div class="notice">DEMO / SIMULATION ONLY — No real money, deposits, withdrawals, lending or payment processing.</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home"><span class="logo">C</span><span>BFSI Cred Manager</span></a>
+      <nav id="nav">
+        <a href="#home">Home</a><a href="#features">Features</a><a href="#about">About</a>
+        <a href="#privacy">Privacy Policy</a><a href="terms.html">Terms</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#features">Explore Platform</a>
+      <button class="menu" aria-label="Toggle navigation" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Financial workflow simulator</span>
+          <h1>Smarter account workflows. <span>Simplified.</span></h1>
+          <p>BFSI Cred Manager is a demonstration platform for practicing credit-record workflows, manager and accountant administration, and sample financial reporting — all in a simulated environment.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#features">Explore Features</a>
+            <a class="btn btn-outline" href="#about">Learn About Us</a>
+          </div>
+          <div class="trust"><span>Simulation environment</span><span>Sample records only</span><span>No payment gateway</span></div>
+        </div>
+        <div class="dashboard" aria-label="Illustrative sample dashboard">
+          <div class="dash-head"><strong>Workspace overview</strong><span class="demo-tag">SAMPLE DATA</span></div>
+          <div class="metric"><small>Illustrative portfolio value</small><h2>₹ 12,50,000</h2><p>Fictional demo figure · Not a bank balance</p></div>
+          <div class="mini-grid">
+            <div class="mini"><small>Sample accounts</small><b>128</b></div>
+            <div class="mini"><small>Demo managers</small><b>08</b></div>
+            <div class="mini"><small>Accountant profiles</small><b>04</b></div>
+            <div class="mini"><small>Sample records</small><b>356</b></div>
+          </div>
+          <div class="activity"><h4>Recent sample activity</h4>
+            <div class="activity-row"><span>Demo account created</span><b>Sample</b></div>
+            <div class="activity-row"><span>Monthly report generated</span><b>Sample</b></div>
+            <div class="activity-row"><span>Manager profile updated</span><b>Sample</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head"><span class="eyebrow">Platform capabilities</span><h2>One workspace for simulated finance operations</h2><p>Practice common administrative workflows using fictional data, without moving or holding real funds.</p></div>
+        <div class="cards">
+          <article class="card"><div class="ico">▦</div><h3>Credit Record Management</h3><p>Create and review fictional credit entries and sample account records for demonstration purposes.</p></article>
+          <article class="card"><div class="ico">♙</div><h3>Manager Profiles</h3><p>Organize demo manager profiles, roles, access levels and assigned sample records.</p></article>
+          <article class="card"><div class="ico">▤</div><h3>Accountant Workspace</h3><p>Display fictional accountant details and practice basic record-review workflows.</p></article>
+          <article class="card"><div class="ico">⇄</div><h3>Simulated Transactions</h3><p>Review mock transaction entries. These entries are not payment instructions or actual transfers.</p></article>
+          <article class="card"><div class="ico">▥</div><h3>Reports & Summaries</h3><p>Explore illustrative summaries and sample reports for learning and product demonstrations.</p></article>
+          <article class="card"><div class="ico">⚙</div><h3>Role-based Administration</h3><p>Demonstrate administrator, manager and accountant views using test accounts and sample permissions.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div>
+          <span class="eyebrow">About BFSI Cred Manager</span>
+          <h2>Designed for learning and workflow demonstrations.</h2>
+          <p>BFSI Cred Manager is a software concept intended to demonstrate how credit-related records and administrative roles can be organized in a digital workspace.</p>
+          <ul class="points">
+            <li>Uses fictional or properly anonymized demonstration data.</li>
+            <li>Supports manager and accountant profile demonstrations.</li>
+            <li>Designed for training, testing and product walkthroughs.</li>
+            <li>Does not provide banking or regulated financial services.</li>
+          </ul>
+        </div>
+        <div class="purpose-box">
+          <h3>Important platform limitation</h3>
+          <p>This website describes a simulation product only. Any balances, account names, transaction histories, reports or portfolio values shown in a demo are illustrative and do not represent real funds or real financial accounts.</p>
+          <div class="warning">Do not enter bank passwords, card details, UPI PINs, OTPs or other sensitive payment credentials.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container legal-wrap">
+        <div class="section-head"><span class="eyebrow">Legal information</span><h2>Privacy Policy</h2><p>Last updated: 28 November 2026</p></div>
+        <div class="legal-card">
+          <h3>1. Introduction</h3>
+          <p>This Privacy Policy explains how BFSI Cred Manager ("we", "our" or "the platform") may collect, use, store and protect information when you visit this website or use the simulation application.</p>
+        </div>
+        <div class="legal-card">
+          <h3>2. Information we may collect</h3>
+          <p>Depending on the features you use, the platform may process basic contact details, login identifiers, role/profile information, support messages, and technical information such as browser type and usage logs. Demo records should be fictional or anonymized.</p>
+        </div>
+        <div class="legal-card">
+          <h3>3. How information is used</h3>
+          <ul><li>To operate, maintain and improve the demonstration platform.</li><li>To manage demo user roles and access.</li><li>To respond to support requests and protect platform security.</li><li>To troubleshoot errors and understand feature usage.</li></ul>
+        </div>
+        <div class="legal-card">
+          <h3>4. Financial and sensitive information</h3>
+          <p>The platform is not intended to collect or process real banking credentials, card data, UPI PINs, OTPs, payment authentication data or actual financial account credentials. Do not submit such information. Never use real customer financial data in a demo environment.</p>
+        </div>
+        <div class="legal-card">
+          <h3>5. Cookies and technical data</h3>
+          <p>The production application may use essential cookies or similar technologies for security, session management and basic functionality. If analytics or optional cookies are introduced, users should be informed and any consent required by applicable law should be obtained.</p>
+        </div>
+        <div class="legal-card">
+          <h3>6. Sharing and service providers</h3>
+          <p>Information may be shared with hosting, security or technical service providers only where necessary to operate the platform, or where required by law. We do not sell personal information. Add details of actual providers and any cross-border processing before launch.</p>
+        </div>
+        <div class="legal-card">
+          <h3>7. Data security and retention</h3>
+          <p>Reasonable technical and organizational safeguards should be used to protect information. Information should be retained only as long as needed for the stated purpose or legal requirements. No internet-based system can be guaranteed completely secure.</p>
+        </div>
+        <div class="legal-card">
+          <h3>8. Your choices and contact</h3>
+          <p>You may contact the platform operator to request access, correction or deletion of personal information, subject to applicable law. Replace the placeholder contact details in this template with a monitored business email and postal address before publishing.</p>
+          <p><b>Privacy contact:</b> [Add your business email] · [Add business address]</p>
+        </div>
+        <div class="legal-card">
+          <h3>9. Policy updates</h3>
+          <p>This policy may be updated as the product changes. The latest version and its effective date should be published on this page.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>Built for clear, controlled demonstrations.</h2>
+        <p>Explore simulated account workflows with sample data — never real financial transactions.</p>
+        <a class="btn" href="mailto:contact@example.com">Contact Us</a>
+        <p style="font-size:12px;margin-top:15px">Replace contact@example.com with your official support email before launch.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-row">
+        <a class="brand" href="#home" style="color:white"><span class="logo">C</span><span>BFSI Cred Manager</span></a>
+        <div class="footer-links"><a href="#privacy">Privacy Policy</a><a href="terms.html">Terms & Conditions</a><a href="#contact">Contact</a></div>
+        <small>© <span id="year"></span> BFSI Cred Manager. All rights reserved.</small>
+      </div>
+      <p class="disclaimer">BFSI Cred Manager is a simulation and demonstration platform only. It does not provide banking, lending, investment, deposit, withdrawal, payment or money-transfer services. All sample data is fictional and has no monetary value.</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.querySelectorAll("nav a").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("nav").classList.remove("open");
+    }));
+  </script>
+</body>
+</html>
